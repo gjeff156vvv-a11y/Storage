@@ -10,7 +10,6 @@ namespace StorageLib
         static Storage()
         {
             _dirPath = GetPath();
-            Directory.CreateDirectory(_dirPath);
         }
 
         public static string GetPath()
@@ -23,6 +22,7 @@ namespace StorageLib
 
         public static void SaveAll(string fileContent, string fileName)
         {
+            Directory.CreateDirectory(_dirPath);
             string path = Path.Combine(_dirPath, fileName);
             File.WriteAllText(path, fileContent);
         }
@@ -35,7 +35,6 @@ namespace StorageLib
                 return File.ReadAllText(path);
             }
             return null;
-
         }
     }
 }
