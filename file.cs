@@ -17,7 +17,7 @@ namespace StorageLib
 
         public string? ReadAll()
         {
-            StorageLib.Storage.ReadAll(FileName);
+            return StorageLib.Storage.ReadAll(FileName);
         }
     }
 }
